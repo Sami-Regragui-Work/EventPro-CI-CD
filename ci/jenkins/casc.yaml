@@ -12,3 +12,13 @@ jenkins:
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
+
+tool:
+  jdk:
+    installations:
+      - name: "temurin-25"
+        home: "/opt/jdk-25"
+
+unclassified:
+  location:
+    url: http://localhost:8081/
