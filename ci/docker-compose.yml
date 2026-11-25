@@ -32,13 +32,66 @@ services:
         target: /usr/share/jenkins/ref/casc.yaml
         read_only: true
 
+  sonarqube:
+    image: sonarqube:community
+    container_name: sonarqube
+    restart: unless-stopped
+    ports:
+      - "${SONAR_HTTP_PORT:-9000}:9000"
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonar-db:5432/sonarqube_db
+      SONAR_JDBC_USERNAME: sonarqube
+    secrets:
+      - SONAR_JDBC_PASSWORD
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        export SONAR_JDBC_PASSWORD="$$(cat /run/secrets/SONAR_JDBC_PASSWORD)"
+        exec /opt/sonarqube/docker/entrypoint.sh
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    ulimits:
+      nofile:
+        soft: 131072
+        hard: 524288
+    depends_on:
+      sonar-db:
+        condition: service_healthy
+
+  sonar-db:
+    image: postgres:16-alpine
+    container_name: sonar-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sonarqube_db
+      POSTGRES_USER: sonarqube
+      POSTGRES_PASSWORD_FILE: /run/secrets/SONAR_JDBC_PASSWORD
+    secrets:
+      - SONAR_JDBC_PASSWORD
+    volumes:
+      - sonar_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sonarqube -d sonarqube_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
 networks:
   default:
     name: eventpro-ci
 
 volumes:
   jenkins_home:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
+  sonar_db_data:
 
 secrets:
   JENKINS_ADMIN_PASSWORD:
     file: ../secrets/jenkins.password.txt
+  SONAR_JDBC_PASSWORD:
+    file: ../secrets/sonar.password.txt
