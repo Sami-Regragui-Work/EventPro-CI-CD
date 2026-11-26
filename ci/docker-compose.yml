@@ -35,6 +35,12 @@ services:
   sonarqube:
     image: sonarqube:community
     container_name: sonarqube
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fsS http://localhost:9000/api/system/status | grep -q '\"status\":\"UP\"'" ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
     restart: unless-stopped
     ports:
       - "${SONAR_HTTP_PORT:-9000}:9000"
@@ -59,6 +65,41 @@ services:
         hard: 524288
     depends_on:
       sonar-db:
+        condition: service_healthy
+        
+  sonar-init:
+    image: sonarqube:community
+    container_name: sonar-init
+    restart: "no"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        NEW="$$(cat /run/secrets/SONAR_ADMIN_PASSWORD)"
+        API=http://sonarqube:9000
+        until curl -fsS "$$API/api/system/status" | grep -q '"status":"UP"'; do
+          echo "waiting for SonarQube..."
+          sleep 3
+        done
+        if curl -fsS -u "admin:$$NEW" "$$API/api/authentication/validate" | grep -q '"valid":true'; then
+          echo "admin password already configured - nothing to do"
+          exit 0
+        fi
+        if curl -fsS -u "admin:admin" "$$API/api/authentication/validate" | grep -q '"valid":true'; then
+          curl -fsS -u "admin:admin" -X POST "$$API/api/users/change_password" \
+            --data-urlencode "login=admin" \
+            --data-urlencode "previousPassword=admin" \
+            --data-urlencode "password=$$NEW" >/dev/null
+          echo "admin password set from secret"
+          exit 0
+        fi
+        echo "ERROR: neither the default nor the configured admin password works" >&2
+        exit 1
+    secrets:
+      - SONAR_ADMIN_PASSWORD
+    depends_on:
+      sonarqube:
         condition: service_healthy
 
   sonar-db:
@@ -94,4 +135,6 @@ secrets:
   JENKINS_ADMIN_PASSWORD:
     file: ../secrets/jenkins.password.txt
   SONAR_JDBC_PASSWORD:
-    file: ../secrets/sonar.password.txt
+    file: ../secrets/sonar.db.password.txt
+  SONAR_ADMIN_PASSWORD:
+    file: ../secrets/sonar.admin.password.txt
