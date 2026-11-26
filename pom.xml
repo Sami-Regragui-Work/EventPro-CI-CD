@@ -29,7 +29,7 @@
     <properties>
         <java.version>25</java.version>
         <jacoco.version>0.8.16</jacoco.version>
-        <tomcat.version>11.0.27</tomcat.version>
+        <tomcat.version>11.0.29</tomcat.version>
         <postgresql.version>42.7.14</postgresql.version>
         <jackson-bom.version>3.2.4</jackson-bom.version>
         <logback.version>1.6.3</logback.version>
@@ -47,10 +47,18 @@
         <springdoc-openapi-starter-webmvc-ui.version>3.1.1</springdoc-openapi-starter-webmvc-ui.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <json.version>20260814</json.version>
+
         <!-- sonar-maven-plugin derives projectKey/projectName from the Maven model,
              so they must be set here; sonar-project.properties cannot override them. -->
         <sonar.projectKey>eventpro-api</sonar.projectKey>
         <sonar.projectName>EventPro API</sonar.projectName>
+        <sonar.coverage.jacoco.xmlReportPaths>
+            target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml
+        </sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.junit.reportPaths>
+            target/surefire-reports,target/failsafe-reports
+        </sonar.junit.reportPaths>
+        <org.postgresql-postgresql.version>42.7.15</org.postgresql-postgresql.version>
     </properties>
     <dependencies>
         <dependency>
@@ -70,6 +78,7 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
+            <version>${org.postgresql-postgresql.version}</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
