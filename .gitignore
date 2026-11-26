@@ -36,3 +36,6 @@ build/
 secrets/*.txt
 !secrets/*.example.txt
 scripts/
+
+# Sonar scanner working directory
+/.sonar/

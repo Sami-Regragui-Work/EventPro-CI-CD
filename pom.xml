@@ -47,6 +47,10 @@
         <springdoc-openapi-starter-webmvc-ui.version>3.1.1</springdoc-openapi-starter-webmvc-ui.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <json.version>20260814</json.version>
+        <!-- sonar-maven-plugin derives projectKey/projectName from the Maven model,
+             so they must be set here; sonar-project.properties cannot override them. -->
+        <sonar.projectKey>eventpro-api</sonar.projectKey>
+        <sonar.projectName>EventPro API</sonar.projectName>
     </properties>
     <dependencies>
         <dependency>
