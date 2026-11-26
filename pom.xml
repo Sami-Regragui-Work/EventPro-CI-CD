@@ -30,7 +30,7 @@
         <java.version>25</java.version>
         <jacoco.version>0.8.16</jacoco.version>
         <tomcat.version>11.0.29</tomcat.version>
-        <postgresql.version>42.7.14</postgresql.version>
+        <postgresql.version>42.7.15</postgresql.version>
         <jackson-bom.version>3.2.4</jackson-bom.version>
         <logback.version>1.6.3</logback.version>
         <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
@@ -58,7 +58,6 @@
         <sonar.junit.reportPaths>
             target/surefire-reports,target/failsafe-reports
         </sonar.junit.reportPaths>
-        <org.postgresql-postgresql.version>42.7.15</org.postgresql-postgresql.version>
     </properties>
     <dependencies>
         <dependency>
@@ -78,7 +77,6 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
-            <version>${org.postgresql-postgresql.version}</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -248,6 +246,12 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.9.0.7382</version>
             </plugin>
 
 <!--        Commented because Spring Boot 4.1.1's spring-boot-starter-parent already declares failsafe in its <pluginManagement> -->
