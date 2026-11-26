@@ -22,3 +22,8 @@ tool:
 unclassified:
   location:
     url: http://localhost:8081/
+    adminAddress: eventpro-ci@local
+  mailer:
+    smtpHost: mailpit
+    smtpPort: 1025
+    useSsl: false

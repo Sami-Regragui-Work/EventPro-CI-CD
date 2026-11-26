@@ -15,3 +15,4 @@ ws-cleanup
 matrix-auth
 antisamy-markup-formatter
 htmlpublisher
+email-ext
