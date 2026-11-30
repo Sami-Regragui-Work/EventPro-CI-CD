@@ -20,6 +20,7 @@ services:
     secrets:
       - JENKINS_ADMIN_PASSWORD
       - SONAR_TOKEN
+      - GITHUB_DEPLOY_KEY
     group_add:
       - "${DOCKER_GID:-986}"
     volumes:
@@ -161,3 +162,8 @@ secrets:
     file: ../secrets/sonar.admin.password.txt
   SONAR_TOKEN:
     file: ../secrets/sonar.token.txt
+  # Jenkins reads this as /run/secrets/GITHUB_DEPLOY_KEY and JCasC turns it into
+  # the github-deploy-key credential; anything not declared here is dropped on
+  # every JCasC reload.
+  GITHUB_DEPLOY_KEY:
+    file: ../secrets/github_deploy_key

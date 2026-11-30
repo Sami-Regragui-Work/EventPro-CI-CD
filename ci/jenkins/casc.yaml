@@ -52,3 +52,11 @@ credentials:
               id: "sonar-token"
               secret: "${SONAR_TOKEN}"     # resolved from /run/secrets/SONAR_TOKEN
               description: "SonarQube analysis token"
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: "github-deploy-key"
+              username: "git"
+              description: "GitHub deploy key (read-only)"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${GITHUB_DEPLOY_KEY}"   # resolved from /run/secrets/GITHUB_DEPLOY_KEY
