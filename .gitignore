@@ -33,8 +33,8 @@ build/
 .vscode/
 
 .env
-secrets/*.txt
-!secrets/*.example.txt
+secrets/*
+!secrets/*.example*
 scripts/
 
 # Sonar scanner working directory
