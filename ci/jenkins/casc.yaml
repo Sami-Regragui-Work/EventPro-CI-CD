@@ -27,6 +27,15 @@ unclassified:
     smtpHost: mailpit
     smtpPort: 1025
     useSsl: false
+  # The extended email publisher (emailext step) keeps its own SMTP account and
+  # does not fall back to the core mailer: left blank it dials localhost:25.
+  email-ext:
+    mailAccount:
+      address: eventpro-ci@local
+      smtpHost: mailpit
+      smtpPort: "1025"
+      useSsl: false
+      useTls: false
   sonarGlobalConfiguration:
     buildWrapperEnabled: false
     installations:
