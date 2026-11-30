@@ -47,6 +47,7 @@ pipeline {
                 script {
                     env.IMAGE_REF = "${env.REGISTRY}/${env.IMAGE_NAME}:" +
                         sh(script: 'git rev-parse --short=7 HEAD', returnStdout: true).trim()
+                    env.LATEST_REF = "${env.REGISTRY}/${env.IMAGE_NAME}:latest"
                     currentBuild.description = env.IMAGE_REF
                 }
                 sh 'docker build -t "$IMAGE_REF" .'
@@ -56,8 +57,8 @@ pipeline {
         stage('Publish image') {
             steps {
                 sh 'docker push "$IMAGE_REF"'
-                sh 'docker tag "$IMAGE_REF" "$env.REGISTRY/$env.IMAGE_NAME:latest"'
-                sh 'docker push "$env.REGISTRY/$env.IMAGE_NAME:latest"'
+                sh 'docker tag "$IMAGE_REF" "$LATEST_REF"'
+                sh 'docker push "$LATEST_REF"'
             }
         }
     }
