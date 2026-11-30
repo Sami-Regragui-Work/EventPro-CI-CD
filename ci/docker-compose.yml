@@ -19,6 +19,7 @@ services:
       - "host.docker.internal:host-gateway"
     secrets:
       - JENKINS_ADMIN_PASSWORD
+      - SONAR_TOKEN
     group_add:
       - "${DOCKER_GID:-986}"
     volumes:
@@ -158,3 +159,5 @@ secrets:
     file: ../secrets/sonar.db.password.txt
   SONAR_ADMIN_PASSWORD:
     file: ../secrets/sonar.admin.password.txt
+  SONAR_TOKEN:
+    file: ../secrets/sonar.token.txt
